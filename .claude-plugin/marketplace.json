@@ -1,0 +1,37 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "polecat-claude-plugins",
+  "description": "Polecat public plugins for Claude Code.",
+  "owner": {
+    "name": "Polecat Intelligence Ltd",
+    "email": "support@polecat.com"
+  },
+  "plugins": [
+    {
+      "name": "polecat-x",
+      "description": "Query the PolecatX API for risk and reputation event data: entity search, events, questions about events and read-only SQL. Also create and manage your private entities and theme sets, and publish shareable reports.",
+      "author": {
+        "name": "Polecat Intelligence Ltd",
+        "email": "support@polecat.com"
+      },
+      "category": "data",
+      "keywords": ["polecat", "risk", "reputation", "esg", "sentiment"],
+      "source": "./plugins/polecat-x",
+      "homepage": "https://github.com/polecat-dev/polecat-claude-plugins",
+      "version": "1.4.0"
+    },
+    {
+      "name": "polecat-repvault",
+      "description": "Query the public RepVault GraphQL API for reputation and media analytics — Impact over time, drivers, topics, headlines and stakeholder activity. Run queries through the bundled polecat MCP server or with curl. Also build draft portfolios and taxonomies for you to review and publish in Polecat Hub.",
+      "author": {
+        "name": "Polecat Intelligence Ltd",
+        "email": "support@polecat.com"
+      },
+      "category": "data",
+      "keywords": ["polecat", "repvault", "graphql", "reputation", "media-monitoring", "analytics"],
+      "source": "./plugins/polecat-repvault",
+      "homepage": "https://github.com/polecat-dev/polecat-claude-plugins",
+      "version": "1.1.0"
+    }
+  ]
+}
