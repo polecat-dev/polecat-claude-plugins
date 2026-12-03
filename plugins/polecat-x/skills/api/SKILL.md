@@ -258,10 +258,10 @@ curl -s -X POST -H @"$AUTH_FILE" -H "Content-Type: application/json" \
   "$BASE/query/1"
 ```
 
-Returns `{data: {rows, rowCount, truncated}}`. Pass SQL that holds quotes from
-a file, so the shell does not break it:
-`python3 -c 'import json,sys;print(json.dumps({"sql":open(sys.argv[1]).read()}))' q.sql > q.json`,
-then `--data-binary @q.json`.
+Returns `{data: {rows, rowCount, truncated}}`. For SQL that holds quotes, write
+the request body (`{"sql": "..."}`, with the SQL as a JSON string) to `q.json`
+with your file-writing tool, so the shell does not break it, then send it with
+`--data-binary @q.json`.
 
 **Views** (table names are unqualified, e.g. `FROM events`):
 
