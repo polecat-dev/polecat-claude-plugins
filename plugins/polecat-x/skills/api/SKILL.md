@@ -402,7 +402,7 @@ Returns `{id, slug, url, createdAt, updatedAt}`. `403` = not owner; `404` = not 
 `slug` is required: lowercase alphanumeric and hyphens only, max 100 chars (`^[a-z0-9]+(?:-[a-z0-9]+)*$`).
 
 ```bash
-umask 077 && curl -s -o "${TMPDIR:-/tmp}/report_resp.json" -w "%{http_code}" \
+curl -s -w "\nHTTP %{http_code}\n" \
   -X POST -H @"$AUTH_FILE" -H "Content-Type: text/html" \
   --data-binary @<report-file>.html \
   "$BASE/reports?slug=<slug>"
