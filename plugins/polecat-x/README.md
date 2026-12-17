@@ -14,12 +14,37 @@ You need a PolecatX account.
 ## What's included
 
 - **PolecatX MCP server** (`https://x.polecat.com/v1/mcp`), a remote server
-  run by Polecat. Nothing is installed or run on your machine.
+  run by Polecat. Nothing is installed or run on your machine. Its tools can
+  delete data, publish reports and create API keys: see
+  [What the server's tools can do](#what-the-servers-tools-can-do).
 - **`api` skill**: tells Claude how to call the PolecatX API
   (`https://x.polecat.com/v1`) with `curl`. Covers entity search, events,
   questions about events, read-only SQL over events, creating, updating and
   deleting your private entities and theme sets, and publishing, updating and
   deleting HTML reports.
+
+## What the server's tools can do
+
+Most of the server's tools only read data. These ones change or share it:
+
+- **Delete.** `delete_entity`, `delete_themeset`, `delete_filterset` and
+  `delete_report` permanently delete your private entities, theme sets,
+  filter sets and published reports.
+- **Overwrite.** `update_entity` and `update_report` change your entities and
+  reports. `update_themeset` and `update_filterset` change theme sets and
+  filter sets that you own or that someone has shared with you to edit.
+- **Publish.** `create_report` publishes an HTML report at a link on
+  `polecat-share.com`. Anyone with the link can view it, without signing in.
+  `update_report` replaces a published report and can change its link, which
+  breaks the old one.
+- **Change access.** `create_api_key` creates a new API key for your account.
+  Whoever holds the key can use the PolecatX API as you until it expires,
+  1 hour later.
+- **Create.** `create_entity`, `create_themeset` and `create_filterset` add
+  private items to your account. `scan_events` starts a news scan for the
+  entities you name.
+
+The server cannot send messages or email, and cannot make payments.
 
 ## Setup
 
